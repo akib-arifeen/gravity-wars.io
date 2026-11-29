@@ -5,8 +5,14 @@ description: Builder workflow for one GitHub issue - read the issue and spec, bu
 
 # build-issue
 
+0. **No issue given?** List open PRs and issues labelled `stage:build`, `stage:review` and
+   `stage:ready` (`gh issue list -l stage:ready`). Report what is in flight and suggest the
+   next ready issue for this agent. Wait for a go. **"continue #N"?** Read the whole issue
+   thread, check out the branch named in the last comment, and resume from its Next line.
 1. Read the issue, its linked spec in `specs/`, and `AGENTS.md`. If the acceptance criteria
    are unclear, comment a question on the issue and stop. Do not invent scope.
+   Label the issue `stage:build` and comment that you are taking it (agent and device), so
+   nobody else starts it.
 2. Branch from the default branch as `<agent>/<issue>-<slug>` (e.g. `claude/12-shard-pickup`).
 3. Build only what the issue asks. No drive-by refactors or renames.
 4. Verify by running it: the real path end to end where possible, plus the edge case the issue
@@ -22,4 +28,5 @@ description: Builder workflow for one GitHub issue - read the issue and spec, bu
    Agent: <tool and model>
    ```
 
-7. Move the issue to Review if you can. Never close it and never merge.
+7. Relabel the issue `stage:review`. Never close it and never merge. If you stop before the
+   PR, push the branch anyway and leave the comment with a precise Next line.

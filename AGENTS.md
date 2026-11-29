@@ -1,5 +1,5 @@
 <!-- agent-kit:start -->
-<!-- agent-kit 0.1.0. Do not edit inside this block; edit hq/kit and re-sync. -->
+<!-- agent-kit 0.1.1. Do not edit inside this block; edit hq/kit and re-sync. -->
 
 # How work happens in this repo
 
@@ -45,6 +45,36 @@ block.
   repo alone.
 - **No device-specific paths, settings or secrets in the repo.** Each device or cloud agent
   supplies its own keys through its environment.
+
+## End to end
+
+```
+hq (plan)                          project repo (build)                    owner
+─────────                          ────────────────────                    ─────
+explore-idea → plan-feature  ──►   issues labelled stage:ready      
+  asks: which agents now?          any agent: "what's next?" or "do #12"
+  suggests agent per task    ──►   build-issue → branch + PR ──► review-pr ──► UAT, merge
+                                   stopped halfway? push + comment Next
+                                   any agent later: "continue #12"
+```
+
+- **Work lives on GitHub as labels, branches and comments**, so it survives any tool, device or
+  session. Stage labels: `stage:idea`, `stage:ready`, `stage:build`, `stage:review`,
+  `stage:uat`. Suggested agent: `agent:claude`, `agent:antigravity`, `agent:copilot`,
+  `agent:opencode`, `agent:any`. The "Akib HQ" board is an optional view of the same issues.
+- **Which agents are available is asked, not assumed.** Quotas, devices and subscriptions
+  change. When dispatching, the lead asks the owner what is open right now (e.g. "Claude here,
+  Antigravity on the laptop, Copilot in the cloud") and suggests a split. The `agent:` label is
+  a suggestion: any capable agent may take any `stage:ready` issue, and says so on the issue.
+- **Running several at once:** Copilot can take several issues in the cloud at the same time
+  (assign them). Harnesses that support sub-agents or parallel sessions (e.g. Claude Code) may
+  run independent issues in parallel, each on its own branch, when the owner asks. Two agents
+  never work on the same issue or the same files at the same time.
+- **Stopping and resuming:** before stopping, push the branch and leave the Done / Verified /
+  Left / Next comment. Anyone resumes with "continue #N": read the issue thread, check out the
+  branch, carry on.
+- **Opening a project repo with no instructions:** say what is in flight (open PRs, issues in
+  `stage:build` or `stage:review`), what is ready, and suggest the next task. Then wait.
 
 ## Roles
 
@@ -126,7 +156,7 @@ current.
 5. Open a PR that links the issue (`Closes #N`) and end with a comment on the issue:
    **Done** what changed · **Verified** what you ran and saw · **Left** what is not done ·
    **Next** who does what next, by when, and the expected result.
-6. Move the issue to Review. Never to Done; the owner closes it after UAT.
+6. Relabel the issue `stage:review`. Never close it; the owner closes it after UAT.
 
 ## Rules for every agent
 
@@ -153,7 +183,8 @@ Skills live in `.agents/skills/` (mirrored to `.claude/skills/`); Antigravity wo
 | `portfolio-finish` | take a project to live demo + README + case study, then freeze it |
 | `new-project` | turn an approved idea into a repo with the kit and a board card |
 
-Board: GitHub Project "Akib HQ" (fields: Purpose, Stage, Agent, Type, Risk, Cost, Outcome).
+Labels carry stage and agent (see End to end). The GitHub Project "Akib HQ" is an optional
+board view across repos.
 
 <!-- agent-kit:end -->
 

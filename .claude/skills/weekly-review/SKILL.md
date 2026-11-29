@@ -8,8 +8,8 @@ description: Weekly status across all projects from the hq hub - what moved, wha
 Run from the `hq` repo.
 
 1. **Gather.** Read `projects.yaml`. For each `active` project, from GitHub (`gh`): PRs merged
-   and opened this week, open issues by stage, anything labelled `needs-you`, last commit. Use
-   the "Akib HQ" board (`gh project item-list`) for stages if readable. Ask the owner for work
+   and opened this week, open issues by stage, anything labelled `needs-you`, last commit. Stages come from `stage:` labels
+   (the "Akib HQ" board is an optional view of the same). Ask the owner for work
    that left no trace and any quota or spend that was hit.
 2. **Write `reviews/YYYY-MM-DD.md`:**
    - **Needs you:** decisions, approvals, UAT waiting. The owner's to-do list, first.
