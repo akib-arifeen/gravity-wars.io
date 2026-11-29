@@ -14,16 +14,16 @@ Run from the `hq` repo.
 2. **Write `reviews/YYYY-MM-DD.md`:**
    - **Needs you:** decisions, approvals, UAT waiting. The owner's to-do list, first.
    - **Moved:** one line per project.
-   - **Stuck:** no movement for two weeks → suggest unblock, pause or freeze.
-   - **Focus check:** more than two active projects plus one hobby means too much switching;
-     propose what to pause. New ideas since last week: weigh them against current goals,
-     don't let them silently replace current work.
+   - **Quiet:** one line listing projects with no movement. Information only: no suggestion to
+     pause, freeze or drop unless the owner asks.
+   - **In flight:** if a lot is in progress at once, say so in one line. New ideas since last
+     week are listed; the owner decides what to pick up.
    - **Lessons:** anything finished this week → what to repeat, what to avoid (one line each).
    - **Agents:** who did what, how often it needed fixes; adjust routing if the data says so.
    - **Next week:** at most three priorities.
 3. **Tidy (keep the hub clean).** Propose, don't apply without a yes:
    ideas with no movement for 30 days → `ideas/archive/`; reviews older than 3 months →
-   `reviews/archive/`; finished portfolio pieces → `status: frozen`; stray files in the hub
+   `reviews/archive/`; stray files in the hub
    root or in project repos that nothing uses. The hub root should only hold `AGENTS.md`,
    `CLAUDE.md`, `README.md`, `projects.yaml`, `bootstrap.sh` and the five folders.
 4. **Monthly (first review of the month): tool scan.** Research what changed in coding agents,

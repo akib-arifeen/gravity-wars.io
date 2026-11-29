@@ -34,6 +34,10 @@ The chosen option and why (link the Decide comment if there was a choice).
 Paid APIs used, cost per user per month, fallback provider. "None" if none.
 
 ## Tasks
-| # | Task | Agent | Risk | Issue |
-|---|---|---|---|---|
-| 1 |  |  |  |  |
+| # | Task | Touches (files / areas) | Order | Agent | Risk | Issue |
+|---|---|---|---|---|---|---|
+| 1 |  |  | parallel / after #N |  |  |  |
+
+## Decisions and open questions
+Shared memory across sessions and agents. Add dated, itemized lines; never rewrite.
+- YYYY-MM-DD (agent): decided … because … / open: …
