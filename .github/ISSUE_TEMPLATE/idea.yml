@@ -1,0 +1,20 @@
+# managed by agent-kit
+name: Idea
+description: A one-line idea to look at later
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: Idea, description: "What and why, one or two lines"}
+    validations: {required: true}
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Unassigned, Claude Code, Antigravity, Copilot, OpenCode, Owner]
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      options: [Idea, Research, Decide, POC, Spec, Ready, Build, Review, UAT, Done]

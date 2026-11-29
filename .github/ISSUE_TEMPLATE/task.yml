@@ -1,0 +1,33 @@
+# managed by agent-kit
+name: Task
+description: One piece of work one agent can finish in one session
+title: "[Task] "
+labels: ["task"]
+body:
+  - type: textarea
+    id: goal
+    attributes: {label: Goal}
+    validations: {required: true}
+  - type: input
+    id: spec
+    attributes: {label: Spec, description: "Path to the spec this task belongs to"}
+  - type: textarea
+    id: acceptance
+    attributes: {label: Acceptance criteria, description: "How the owner checks it by trying it. One per line."}
+    validations: {required: true}
+  - type: textarea
+    id: out
+    attributes: {label: Out of scope}
+  - type: dropdown
+    id: risk
+    attributes: {label: Risk, options: [Low, Medium, High]}
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Unassigned, Claude Code, Antigravity, Copilot, OpenCode, Owner]
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      options: [Idea, Research, Decide, POC, Spec, Ready, Build, Review, UAT, Done]
