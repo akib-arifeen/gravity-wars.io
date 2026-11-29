@@ -1,5 +1,5 @@
 <!-- agent-kit:start -->
-<!-- agent-kit 0.1.1. Do not edit inside this block; edit hq/kit and re-sync. -->
+<!-- agent-kit 0.2.0. Do not edit inside this block; edit hq/kit and re-sync. -->
 
 # How work happens in this repo
 
@@ -34,6 +34,35 @@ block.
 11. **Close with lessons.** When a project or feature finishes, write what to repeat and what
     to avoid. Read past lessons before starting similar work.
 
+## Every request starts with intake
+
+Applies to anything the owner asks: a new idea, a feature, a fix, "continue", a question.
+
+1. **Find out before asking.** Read what is already written (this file, the spec, the issue
+   thread, recent PRs, `hq/me/` when it is about the owner) and research online what can be
+   researched: current tools, libraries, how others solve it, prices, docs. Never ask the owner
+   something the repo or the web can answer.
+2. **Ask why, but only what only the owner knows.** The questions worth asking are:
+   - **Purpose:** what is it for, who is it for, what changes if it works?
+   - **Preference:** choices of taste or direction (look, feel, tone, trade-offs) where the
+     owner's opinion decides.
+   - **Constraints:** deadline, budget, must-use or must-avoid.
+   Ask only questions whose answer would change what gets built, each with a recommended
+   default and the reason, so "go with your defaults" is a valid answer.
+3. **Work together, not a quiz.** Every round gives the owner something as well as asking:
+   research findings, a draft, options with a recommendation, a sketch of the flow. The owner
+   reacts to concrete material instead of answering a form. Ask in small related batches,
+   build on the answers, and keep going as long as it is useful: a new project can take many
+   rounds until the plan is solid; a fix takes none. Stop asking when the remaining unknowns
+   would not change the plan, and say so.
+4. **Scale to the request.** Typo or obvious fix: no questions. Small change: one question at
+   most, only if a real choice exists. Feature: purpose, success indicator, preferences. New
+   idea or new project: a proper brainstorm (`explore-idea`), as many rounds as it needs.
+5. **Say the assumptions, then act.** Before building, state in a line or two what was
+   assumed and what was found by research, so the owner can correct it cheaply.
+6. **Aim for the best, not the first.** Where it matters, propose a better option than the one
+   asked for, with the reason, and let the owner choose.
+
 ## Flexible by design
 
 - **Defaults, not laws.** Stages, routing and templates are defaults. The owner can skip,
@@ -66,13 +95,28 @@ explore-idea → plan-feature  ──►   issues labelled stage:ready
   change. When dispatching, the lead asks the owner what is open right now (e.g. "Claude here,
   Antigravity on the laptop, Copilot in the cloud") and suggests a split. The `agent:` label is
   a suggestion: any capable agent may take any `stage:ready` issue, and says so on the issue.
-- **Running several at once:** Copilot can take several issues in the cloud at the same time
-  (assign them). Harnesses that support sub-agents or parallel sessions (e.g. Claude Code) may
-  run independent issues in parallel, each on its own branch, when the owner asks. Two agents
-  never work on the same issue or the same files at the same time.
+- **Running several at once:** only tasks the plan marks as parallel (they touch different
+  files). Tasks that share files, especially hotspots such as routes, config and registries,
+  run one after another (`after #N`).
+  - Cloud agents (e.g. Copilot assigned to an issue) each get their own sandbox.
+  - Local agents on the same machine each work in their **own git worktree**, never in a shared
+    checkout: `git worktree add ../<repo>-<issue> -b <agent>/<issue>-<slug>` (Claude Code also
+    has a built-in worktree option). Remove it after the PR merges: `git worktree remove`.
+  - Before asking for review, update the branch from the default branch so conflicts stay small.
+- **Limit work in progress:** at most 3 issues in `stage:build` and 3 waiting in `stage:uat`
+  per project. The owner's review time is the real limit; when it is full, suggest finishing
+  or reviewing before starting something new.
+- **Quick path:** a change that takes under about 30 minutes and needs no decision (typo, small
+  fix, dependency bump) needs no issue. Branch, PR, and the PR description is the record.
 - **Stopping and resuming:** before stopping, push the branch and leave the Done / Verified /
   Left / Next comment. Anyone resumes with "continue #N": read the issue thread, check out the
   branch, carry on.
+- **Feature memory:** for work that spans sessions, the spec's "Decisions and open questions"
+  log is the shared memory across tasks. Each session adds itemized lines (dated, with the
+  agent); never rewrite it. Agents without GitHub access work from the spec alone, e.g.
+  "do task 3 of specs/012-name".
+- **Agents that cannot reach GitHub:** the owner relays: the agent works from the spec, the
+  owner (or another agent) opens the PR and posts the handoff comment.
 - **Opening a project repo with no instructions:** say what is in flight (open PRs, issues in
   `stage:build` or `stage:review`), what is ready, and suggest the next task. Then wait.
 
@@ -149,7 +193,8 @@ current.
 
 1. Start from an issue. If there is none, ask the lead or owner; do not invent scope.
 2. Read the linked spec and this file. Branch as `<agent>/<issue>-<slug>`, e.g.
-   `claude/12-shard-pickup`, `gemini/14-hud-polish`.
+   `claude/12-shard-pickup`, `gemini/14-hud-polish`. If another local agent may be working in
+   this checkout, use a separate worktree (see End to end).
 3. Keep the change to the issue. No drive-by refactors.
 4. Verify by running it: the real path end to end where possible, including the edge case
    the issue is about. A passing build alone is not verification.
