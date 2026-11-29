@@ -159,11 +159,13 @@ Board: GitHub Project "Akib HQ" (fields: Purpose, Stage, Agent, Type, Risk, Cost
 
 ## This project
 
-- **Purpose:** hobby (secondary: portfolio). See the purpose table above for what
-  "done" means.
-- **What it is:** (one sentence)
-- **Stack:**
-- **Run:** `...`
-- **Test / verify:** `...`
-- **Deploy / demo:**
-- **Notes for agents:** anything non-obvious about this codebase.
+- **Purpose:** hobby (secondary: portfolio).
+- **What it is:** Gravity Wars, a browser gravity brawler: grow by eating debris, absorb smaller
+  rivals, slingshot around stars. Endless, round, campaign and daily-challenge modes vs bots.
+- **Stack:** Next.js (static export) + React + TypeScript; game logic in `game/`; an optional
+  local-only Worker in `backend/`.
+- **Run:** `npm install && npm run dev`
+- **Test / verify:** `npm run typecheck && npm test`
+- **Deploy / demo:** Vercel, https://gravity-warsio.vercel.app
+- **Notes for agents:** balance numbers are justified in the README (e.g. the 130 mass goal);
+  keep those claims true when changing tuning. `VISION.md` has the design intent.
