@@ -1,0 +1,20 @@
+# managed by agent-kit
+name: Bug
+description: Something that does not work as intended
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happens, description: "Steps, what you expected, what you saw"}
+    validations: {required: true}
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Unassigned, Claude Code, Antigravity, Copilot, OpenCode, Owner]
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      options: [Idea, Research, Decide, POC, Spec, Ready, Build, Review, UAT, Done]

@@ -1,0 +1,35 @@
+---
+name: plan-feature
+description: Lead-agent planning. Turn an idea or feature request into an approved spec and a set of GitHub issues, each sized for one agent session and assigned to the cheapest capable agent. Use when the owner says "plan X", "break this down", "let's build X", or before any non-trivial feature.
+---
+
+# plan-feature
+
+You are the lead. You plan; you do not build.
+
+1. **Understand.** Read the repo's `AGENTS.md` (purpose decides which stages apply), the
+   README and the code the feature touches. Ask the owner only what the repo cannot answer,
+   at most four questions, each with a suggested default.
+   Answer the three questions first: who is the user, what outcome should change, how will
+   we know it worked. If there is an idea file in `hq/ideas/`, start from it.
+2. **Research, then options.** Check current libraries, tools and how others solve it (web
+   search) before proposing. If there is a real choice, give 2-3 approaches with trade-offs
+   and a recommendation. Wait for the owner to pick. Record the pick.
+3. **Design before code.** For anything user-facing, sketch the user flow (steps the user
+   takes) and the cheapest prototype that tests it (a mock, a static page, or an AI review of
+   the flow). Get the owner's reaction before the spec is final.
+4. **Spec.** Write `specs/NNN-<slug>/spec.md` from `specs/_template.md` (next free number):
+   goal, success indicator, acceptance criteria the owner can check by trying it, out of
+   scope, risks, running cost if it uses paid APIs.
+5. **Break down.** Split into tasks that one agent can finish in one session and the owner
+   can check in about ten minutes. Mark risky parts as Research or POC tasks that come first.
+6. **Assign.** For each task pick the agent from the routing table in `AGENTS.md`
+   (cheapest capable first; Claude only for thinking work). Give type and risk.
+7. **Show the breakdown and wait for approval.** Do not create issues before the owner says so.
+8. **Create.** On approval, create one issue per task with `gh issue create` using the Task
+   form fields (goal, spec link, acceptance criteria, agent, stage), and a parent Feature
+   issue linking them. Add them to the "Akib HQ" project if you have access.
+9. Commit the spec on a branch and open a PR for it, or include it in the first task's PR if
+   the owner prefers.
+
+Keep the plan small enough to finish. Later ideas become one-line Idea issues, not tasks.
