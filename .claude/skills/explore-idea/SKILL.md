@@ -6,7 +6,13 @@ description: Research and question a new idea before anything is planned or buil
 # explore-idea
 
 Research first, then ask why, then shape. Output goes in the hub as `ideas/<slug>.md`
-(follow `ideas/_template.md`). Keep the conversation short: a few rounds, not an interview.
+(follow `ideas/_template.md`).
+
+This is a brainstorm with the owner, not an interview. Take as many rounds as the idea needs,
+but every round brings something: findings, an angle, a rough journey, a draft of the idea
+file, options with a recommendation. Ask related questions together and build on the answers.
+Update the idea file as you go so progress is visible, and stop when the plan is solid enough
+to decide.
 
 1. **Research the current landscape** (web search, before giving opinions): existing
    products and open-source projects doing this, what users say about them, the newest

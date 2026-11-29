@@ -20,5 +20,5 @@ Done means: someone who has never seen the project understands it in two minutes
    owner's own reasons; ask rather than invent.
 5. **Visuals.** 2-4 screenshots in `docs/` at a consistent size.
 6. **Lessons.** Add 3-5 lines to the case study: what to repeat, what to avoid next time.
-7. Open the PR. After the owner merges: set `status: frozen` in `hq/projects.yaml` and add the
+7. Open the PR. After the owner merges, offer to mark it done in `hq/projects.yaml` and add the
    project to the `portfolio` site if it is not there.
