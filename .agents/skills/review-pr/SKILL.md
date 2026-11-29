@@ -29,4 +29,5 @@ Review as a different agent than the one that built the PR.
    Looks wrong if: <most likely failure and how it would show>
    ```
 
-Never merge; the owner merges after UAT.
+Relabel the issue `stage:uat` when approved (back to `stage:build` when changes are
+requested). Never merge; the owner merges after UAT.

@@ -23,12 +23,15 @@ You are the lead. You plan; you do not build.
    scope, risks, running cost if it uses paid APIs.
 5. **Break down.** Split into tasks that one agent can finish in one session and the owner
    can check in about ten minutes. Mark risky parts as Research or POC tasks that come first.
-6. **Assign.** For each task pick the agent from the routing table in `AGENTS.md`
-   (cheapest capable first; Claude only for thinking work). Give type and risk.
+6. **Dispatch.** Ask the owner which agents are available right now (tools open, devices,
+   quotas left). Then suggest an agent per task from the routing table in `AGENTS.md`
+   (cheapest capable first; Claude only for thinking work), using only what is available, and
+   say which tasks can run in parallel. Use `agent:any` when it does not matter.
 7. **Show the breakdown and wait for approval.** Do not create issues before the owner says so.
 8. **Create.** On approval, create one issue per task with `gh issue create` using the Task
-   form fields (goal, spec link, acceptance criteria, agent, stage), and a parent Feature
-   issue linking them. Add them to the "Akib HQ" project if you have access.
+   form fields (goal, spec link, acceptance criteria, agent, stage), labels `stage:ready`
+   (or `stage:idea` for later work) and `agent:<name>`, and a parent Feature issue linking
+   them. Tell the owner the exact words to give each agent, e.g. "do #12". Add them to the "Akib HQ" project if you have access.
 9. Commit the spec on a branch and open a PR for it, or include it in the first task's PR if
    the owner prefers.
 
